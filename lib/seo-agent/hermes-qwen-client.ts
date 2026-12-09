@@ -10,6 +10,7 @@ import { getAllTools } from "@/lib/tools/registry";
 import { FactualContentSafetyValidator, FactualSafetyCheckResult } from "./factual-safety";
 import { SeoActionType } from "./types";
 import { AIProvider, getAIProvider } from "./ai-provider";
+import { normalizeSeoText, sanitizeFaqItems } from "./content-guards.mjs";
 
 export interface SemanticOptimizationResult {
   seoTitle?: string;
@@ -674,42 +675,26 @@ Return ONLY a valid JSON object in this exact schema:
       actionType === "WEAK_META_DESCRIPTION" ||
       actionType === "HIGH_IMPRESSIONS_LOW_CTR";
 
-    const trimToWord = (value: string, max: number): string => {
-      const clean = value.replace(/["\r\n]+/g, " ").replace(/\s+/g, " ").trim();
-      if (clean.length <= max) return clean;
-      const cut = clean.slice(0, max).trim();
-      const lastSpace = cut.lastIndexOf(" ");
-      return (lastSpace >= 20 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:|\\-]+$/, "").trim();
-    };
-
     if (titleAction) {
-      let title = (result.seoTitle || "").replace(/["\r\n]+/g, " ").replace(/\s+/g, " ").trim();
-      if (title.length < SEO_AGENT_CONFIG.METADATA.MIN_TITLE_LENGTH) {
-        title = `${tool.name} Online Tool | Nova Tools`;
-      }
-      title = trimToWord(title, SEO_AGENT_CONFIG.METADATA.MAX_TITLE_LENGTH);
-      if (title.length < SEO_AGENT_CONFIG.METADATA.MIN_TITLE_LENGTH) {
-        title = trimToWord(`${tool.name} | Nova Tools`, SEO_AGENT_CONFIG.METADATA.MAX_TITLE_LENGTH);
-      }
-      result.seoTitle = title;
+      result.seoTitle = normalizeSeoText(
+        result.seoTitle,
+        `${tool.name} | Nova Tools`,
+        SEO_AGENT_CONFIG.METADATA.MIN_TITLE_LENGTH,
+        SEO_AGENT_CONFIG.METADATA.MAX_TITLE_LENGTH
+      );
     }
 
     if (descriptionAction) {
-      let description = (result.seoDescription || "").replace(/["\r\n]+/g, " ").replace(/\s+/g, " ").trim();
-      if (description.length < SEO_AGENT_CONFIG.METADATA.MIN_DESCRIPTION_LENGTH) {
-        const base = (tool.shortDescription || tool.longDescription || tool.name).trim();
-        description = `${base} Get clear results directly in your browser with Nova Tools.`;
-      }
-      description = trimToWord(description, SEO_AGENT_CONFIG.METADATA.MAX_DESCRIPTION_LENGTH);
-      if (description.length < SEO_AGENT_CONFIG.METADATA.MIN_DESCRIPTION_LENGTH) {
-        description = trimToWord(
-          `${tool.name} helps you complete this task quickly with clear results directly in your browser on Nova Tools.`,
-          SEO_AGENT_CONFIG.METADATA.MAX_DESCRIPTION_LENGTH
-        );
-      }
-      result.seoDescription = description;
+      const descriptionFallback = `${tool.shortDescription || tool.longDescription || tool.name} Get clear results directly in your browser with Nova Tools.`;
+      result.seoDescription = normalizeSeoText(
+        result.seoDescription,
+        descriptionFallback,
+        SEO_AGENT_CONFIG.METADATA.MIN_DESCRIPTION_LENGTH,
+        SEO_AGENT_CONFIG.METADATA.MAX_DESCRIPTION_LENGTH
+      );
     }
 
+    result.faqs = sanitizeFaqItems(result.faqs);
     return result;
   }
   private sanitizeText(text: string, maxLength: number): string {

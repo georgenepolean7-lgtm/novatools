@@ -31,6 +31,7 @@ import {
   ConnectorStatus,
 } from "./types";
 import { SEO_AGENT_CONFIG } from "./config";
+import { sanitizeFaqItems } from "./content-guards.mjs";
 
 export interface RunCycleOptions {
   dryRun?: boolean;
@@ -109,12 +110,13 @@ export function verifyActionableSemanticChange(
 
   // 1. FAQ_ENRICHMENT is actionable only when semanticResult.faqs contains at least one genuinely new FAQ with novel question AND answer.
   if (actionType === "FAQ_ENRICHMENT" || actionType === "EDITORIAL_EXPANSION") {
-    if (!semanticResult.faqs || semanticResult.faqs.length === 0) {
-      return { isActionable: false, reason: "FAQ_ENRICHMENT returned zero FAQ items" };
+    const proposedFaqs = sanitizeFaqItems(semanticResult.faqs);
+    if (proposedFaqs.length === 0) {
+      return { isActionable: false, reason: "FAQ_ENRICHMENT returned zero valid FAQ items" };
     }
     const existingQuestionNorms = new Set((tool.faq || []).map((f) => normalizeFaqQuestion(f.question)));
     const existingAnswerNorms = new Set((tool.faq || []).map((f) => f.answer.toLowerCase().replace(/[^a-z0-9]/g, "")));
-    const novelFaqs = semanticResult.faqs.filter(
+    const novelFaqs = proposedFaqs.filter(
       (f) =>
         f.question &&
         f.answer &&
@@ -197,7 +199,7 @@ export function verifyActionableSemanticChange(
   const titleDiff = !!semanticResult.seoTitle && semanticResult.seoTitle.trim() !== (tool.seoTitle || "").trim();
   const descDiff = !!semanticResult.seoDescription && semanticResult.seoDescription.trim() !== (tool.seoDescription || "").trim();
   const existingQuestionNorms = new Set((tool.faq || []).map((f) => normalizeFaqQuestion(f.question)));
-  const hasNovelFaq = (semanticResult.faqs || []).some(
+  const hasNovelFaq = sanitizeFaqItems(semanticResult.faqs).some(
     (f) => f.question && !existingQuestionNorms.has(normalizeFaqQuestion(f.question))
   );
 

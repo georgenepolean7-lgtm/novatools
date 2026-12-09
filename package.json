@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "indexnow:submit": "node scripts/submit-indexnow.js",
     "seo:cycle": "node scripts/run-seo-cycle.js",
-    "seo:verify": "node scripts/verify-seo-agent.js"
+    "seo:verify": "node scripts/verify-seo-agent.js",
+    "test:seo-guards": "node --test scripts/test-seo-agent-guards.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
