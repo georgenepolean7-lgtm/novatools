@@ -11,6 +11,7 @@ import { getAllTools, getToolBySlug } from "@/lib/tools/registry";
 import { SEO_AGENT_CONFIG } from "./config";
 import { SeoOptimizationProposal, SeoOpportunity } from "./types";
 import { SemanticOptimizationResult, normalizeFaqQuestion } from "./hermes-qwen-client";
+import { sanitizeFaqItems } from "./content-guards.mjs";
 
 export interface OptimizationApplicationResult {
   success: boolean;
@@ -526,7 +527,8 @@ export class SeoOptimizer {
       actionType === "FAQ_ENRICHMENT" ||
       opportunity.type === "THIN_PAGE_CONTENT"
     ) {
-      if (semanticResult.faqs && semanticResult.faqs.length > 0) {
+      const safeFaqs = sanitizeFaqItems(semanticResult.faqs);
+      if (safeFaqs.length > 0) {
         const faqBounds = this.findArrayBounds(updatedBlock, "faq");
         if (faqBounds) {
           const existingFaqStr = faqBounds.innerContent.trim();
@@ -538,7 +540,7 @@ export class SeoOptimizer {
             existingQuestions.add(normalizeFaqQuestion(rawQ.replace(/\\(["'\\])/g, "$1")));
           }
 
-          const novelFaqs = semanticResult.faqs.filter(
+          const novelFaqs = safeFaqs.filter(
             (f) => !existingQuestions.has(normalizeFaqQuestion(f.question))
           );
 
@@ -561,7 +563,7 @@ export class SeoOptimizer {
           }
         } else {
           // Tool does not have faq array yet; insert before relatedTools, seoTitle, or canonicalUrl
-          const novelFaqs = semanticResult.faqs;
+          const novelFaqs = safeFaqs;
           if (novelFaqs.length > 0) {
             const newFaqsFormatted = novelFaqs
               .map(
