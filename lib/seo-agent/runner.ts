@@ -31,7 +31,7 @@ import {
   ConnectorStatus,
 } from "./types";
 import { SEO_AGENT_CONFIG } from "./config";
-import { sanitizeFaqItems } from "./content-guards.mjs";
+import { sanitizeFaqItems, normalizeSeoText } from "./content-guards.mjs";
 
 export interface RunCycleOptions {
   dryRun?: boolean;
@@ -1047,6 +1047,29 @@ export class SeoAgentRunner {
                 return;
               }
 
+              // Normalize untrusted model output before actionability checks or source patching.
+              const metadataLimits = SEO_AGENT_CONFIG.METADATA;
+              const safeSemanticResult: SemanticOptimizationResult = {
+                ...semanticResult,
+                seoTitle: semanticResult.seoTitle
+                  ? normalizeSeoText(
+                      semanticResult.seoTitle,
+                      realTool.seoTitle,
+                      metadataLimits.MIN_TITLE_LENGTH,
+                      metadataLimits.MAX_TITLE_LENGTH
+                    )
+                  : semanticResult.seoTitle,
+                seoDescription: semanticResult.seoDescription
+                  ? normalizeSeoText(
+                      semanticResult.seoDescription,
+                      realTool.seoDescription,
+                      metadataLimits.MIN_DESCRIPTION_LENGTH,
+                      metadataLimits.MAX_DESCRIPTION_LENGTH
+                    )
+                  : semanticResult.seoDescription,
+                faqs: sanitizeFaqItems(semanticResult.faqs),
+              };
+
               // Factual Content Safety Gate: Never auto-publish unverified claims
               if (semanticResult.factualSafety && !semanticResult.factualSafety.isSafe) {
                 console.log(`   [Factual Safety Gate] Skipping /${opp.pageSlug}: ${semanticResult.factualSafety.reason}`);
@@ -1074,7 +1097,7 @@ export class SeoAgentRunner {
               const actionability = verifyActionableSemanticChange(
                 realTool,
                 opp.proposedAction.type as SeoActionType,
-                semanticResult
+                safeSemanticResult
               );
               console.log(`   [Actionability Gate] /${opp.pageSlug}: ${actionability.isActionable ? "ACTIONABLE ✅" : "NO_ACTIONABLE_CHANGE ℹ️"} (${actionability.reason})`);
               if (!actionability.isActionable) {
@@ -1101,7 +1124,7 @@ export class SeoAgentRunner {
               // Step B: Safe code modification
               console.log(`   [Optimizer] Applying optimization patch to ${opp.proposedAction.targetFile || "data/tools/*.ts"}...`);
               const optPatchStart = Date.now();
-              const applyResult = await this.optimizer.applyOptimization(opp, semanticResult);
+              const applyResult = await this.optimizer.applyOptimization(opp, safeSemanticResult);
               totalOptimizationMs += Date.now() - optPatchStart;
               if (applyResult.success && !batchOriginalFileContents.has(applyResult.targetFile)) {
                 batchOriginalFileContents.set(applyResult.targetFile, applyResult.previousContent);
@@ -1162,9 +1185,10 @@ export class SeoAgentRunner {
               console.log(`   [Stage A Isolation] Running cheap preflight check for /${opp.pageSlug}...`);
               const stageAStart = Date.now();
               const stageAResult = this.validator.validatePageStageA(opp.pageSlug, {
-                seoTitle: semanticResult.seoTitle,
-                faqs: semanticResult.faqs,
-                faq: semanticResult.faqs,
+                seoTitle: safeSemanticResult.seoTitle,
+                seoDescription: safeSemanticResult.seoDescription,
+                faqs: safeSemanticResult.faqs,
+                faq: safeSemanticResult.faqs,
                 relatedTools: semanticResult.internalLinkSuggestions,
                 titleWasPatched: opp.proposedAction.type === "TITLE_OPTIMIZATION",
                 descWasPatched: opp.proposedAction.type === "DESCRIPTION_OPTIMIZATION",
