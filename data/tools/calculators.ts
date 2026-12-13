@@ -21,8 +21,11 @@ export const calculatorTools: ToolDefinition[] = [
       { step: 3, title: "View EMI", instruction: "Read your exact monthly payment and total interest payable." },
     ],
     faq: [
-      { question: "What formula is used for EMI calculation?", answer: "EMI = [P x R x (1+R)^N]/[(1+R)^N-1], where P is Principal, R is monthly interest rate, and N is number of monthly installments." },
+{ question: "What formula is used for EMI calculation?", answer: "EMI = [P x R x (1+R)^N]/[(1+R)^N-1], where P is Principal, R is monthly interest rate, and N is number of monthly installments." },
       { question: "Is this suitable for home loans in India?", answer: "Yes, it complies with standard Indian banking amortization schedules." },
+{ question: "Does Loan EMI Calculator support reducing balance formula?", answer: "Yes. Loan EMI Calculator provides reducing balance formula natively in your browser with real-time feedback." },
+      { question: "Does Loan EMI Calculator support detailed interest vs principal breakdown?", answer: "Yes. Loan EMI Calculator provides detailed interest vs principal breakdown natively in your browser with real-time feedback." },
+      { question: "Does Loan EMI Calculator support instant interactive recalculation?", answer: "Yes. Loan EMI Calculator provides instant interactive recalculation natively in your browser with real-time feedback." }
     ],
     relatedTools: ["sip-calculator", "compound-interest-calculator", "cagr-calculator"],
     seoTitle: "Loan EMI Calculator Online | Nova Tools",
@@ -832,7 +835,7 @@ export const calculatorTools: ToolDefinition[] = [
     ],
     relatedTools: ["sip-calculator", "compound-interest-calculator"],
     seoTitle: "CAGR Calculator - Annual Growth Rate",
-    seoDescription: "Calculate CAGR (Compound Annual Growth Rate) for investments, stocks, and businesses online.",
+    seoDescription: "Calculate Compound Annual Growth Rate (CAGR) for stocks, mutual funds, and business revenues. Instant client-side calculations with accurate real-time.",
     canonicalUrl: "/cagr-calculator",
     processingType: "client",
     privacyMessage: "100% in-browser calculation.",

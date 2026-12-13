@@ -21,8 +21,11 @@ export const indiaTools: ToolDefinition[] = [
       { step: 3, title: "Select Mode", instruction: "Toggle between 'Add GST (Exclusive)' and 'Extract GST (Inclusive)'." },
     ],
     faq: [
-      { question: "How is GST split between Central and State?", answer: "For intra-state sales, GST is split equally: 50% as CGST (Central) and 50% as SGST (State)." },
+{ question: "How is GST split between Central and State?", answer: "For intra-state sales, GST is split equally: 50% as CGST (Central) and 50% as SGST (State)." },
       { question: "How to extract base price from inclusive GST?", answer: "Base Price = (Total Amount x 100) / (100 + GST Rate)." },
+{ question: "Does GST Calculator (India) support 5%, 12%, 18%, 28% gst slabs?", answer: "Yes. GST Calculator (India) provides 5%, 12%, 18%, 28% gst slabs natively in your browser with real-time feedback." },
+      { question: "Does GST Calculator (India) support inclusive & exclusive calculation?", answer: "Yes. GST Calculator (India) provides inclusive & exclusive calculation natively in your browser with real-time feedback." },
+      { question: "Does GST Calculator (India) support exact cgst & sgst split?", answer: "Yes. GST Calculator (India) provides exact cgst & sgst split natively in your browser with real-time feedback." }
     ],
     relatedTools: ["income-tax-regime-comparator", "gratuity-calculator", "loan-emi-calculator", "ifsc-code-validator"],
     seoTitle: "GST Calculator (India) Online | Nova Tools",

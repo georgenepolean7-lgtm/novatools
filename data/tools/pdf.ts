@@ -28,7 +28,7 @@ export const pdfTools: ToolDefinition[] = [
     ],
     relatedTools: ["merge-pdf", "split-pdf", "pdf-password-protect", "pdf-to-jpg"],
     seoTitle: "Compress PDF Online Tool | Nova Tools",
-    seoDescription: "Compress PDF online and reduce file size for email, forms, exams and upload portals. Free browser-based PDF compressor with readable output and zero server uploads.",
+    seoDescription: "Compress PDF files online to reduce MB size for email, forms, exams and government upload portals. Fast in-browser file processing with complete local.",
     canonicalUrl: "/compress-pdf",
     processingType: "client",
     privacyMessage: "Processed 100% in-browser with zero server uploads.",

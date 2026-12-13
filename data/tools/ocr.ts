@@ -73,7 +73,7 @@ export const ocrTools: ToolDefinition[] = [
       "tanglish-to-tamil-transliteration",
       "word-counter"
     ],
-    seoTitle: "Tamil Image to Text OCR Online | Extract Tamil Text from Image | Nova Tools",
+    seoTitle: "Tamil Image to Text (OCR) Online Tool | Nova Tools",
     seoDescription: "Extract Tamil text from images, photos, scans and screenshots online. Free Tamil OCR with Tamil + English support, instant text extraction and 100% in-browser privacy.",
     canonicalUrl: "/tamil-image-to-text",
     processingType: "wasm",

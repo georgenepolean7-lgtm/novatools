@@ -21,8 +21,11 @@ export const developerTools: ToolDefinition[] = [
       { step: 3, title: "Copy or Save", instruction: "Copy the clean formatted JSON or download as a .json file." },
     ],
     faq: [
-      { question: "Is my JSON data uploaded to any server?", answer: "No. All formatting runs 100% in your browser using local JavaScript." },
+{ question: "Is my JSON data uploaded to any server?", answer: "No. All formatting runs 100% in your browser using local JavaScript." },
       { question: "Can it handle large JSON payloads?", answer: "Yes, it efficiently parses and formats multi-megabyte JSON payloads in memory." },
+{ question: "Does JSON Formatter & Beautifier support custom indentation?", answer: "Yes. JSON Formatter & Beautifier provides custom indentation natively in your browser with real-time feedback." },
+      { question: "Does JSON Formatter & Beautifier support instant syntax validation?", answer: "Yes. JSON Formatter & Beautifier provides instant syntax validation natively in your browser with real-time feedback." },
+      { question: "Does JSON Formatter & Beautifier support one-click copy & download?", answer: "Yes. JSON Formatter & Beautifier provides one-click copy & download natively in your browser with real-time feedback." }
     ],
     relatedTools: ["json-validator", "json-minifier", "json-to-csv", "json-to-yaml"],
     seoTitle: "JSON Formatter Online Tool | Nova Tools",
