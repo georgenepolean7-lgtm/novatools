@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeSeoText, sanitizeFaqItems } from '../lib/seo-agent/content-guards.mjs';
+import { normalizeSeoText, sanitizeFaqItems, combineFaqArrayContent } from '../lib/seo-agent/content-guards.mjs';
 
 test('normalizes overlong SEO titles without exceeding the maximum', () => {
   const value = normalizeSeoText('A very useful calculator tool for planning all your monthly loan repayments online | Nova Tools', 'Loan EMI Calculator | Nova Tools', 30, 65);
@@ -27,4 +27,24 @@ test('filters undefined and malformed FAQ entries while preserving valid entries
     { question: 42, answer: 'Wrong question type' },
   ]);
   assert.deepEqual(faqs, [{ question: 'What does it do?', answer: 'It calculates loan EMIs.' }]);
+});
+
+
+test('joins FAQ additions without turning an existing trailing comma into an undefined array slot', () => {
+  const existing = '{ question: "Existing?", answer: "Existing answer." },';
+  const additions = '{ question: "New?", answer: "New answer." }';
+  const combined = combineFaqArrayContent(existing, additions);
+
+  assert.equal(
+    combined,
+    '{ question: "Existing?", answer: "Existing answer." },\n{ question: "New?", answer: "New answer." }'
+  );
+  assert.doesNotMatch(combined, /,\\s*,/);
+});
+
+test('combines FAQ additions when the original FAQ array is empty', () => {
+  assert.equal(
+    combineFaqArrayContent('  ', '{ question: "New?", answer: "New answer." }'),
+    '{ question: "New?", answer: "New answer." }'
+  );
 });
