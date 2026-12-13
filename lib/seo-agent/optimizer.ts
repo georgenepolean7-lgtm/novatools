@@ -11,7 +11,7 @@ import { getAllTools, getToolBySlug } from "@/lib/tools/registry";
 import { SEO_AGENT_CONFIG } from "./config";
 import { SeoOptimizationProposal, SeoOpportunity } from "./types";
 import { SemanticOptimizationResult, normalizeFaqQuestion } from "./hermes-qwen-client";
-import { sanitizeFaqItems } from "./content-guards.mjs";
+import { sanitizeFaqItems, combineFaqArrayContent } from "./content-guards.mjs";
 
 export interface OptimizationApplicationResult {
   success: boolean;
@@ -552,9 +552,7 @@ export class SeoOptimizer {
               )
               .join(",\n");
 
-            const combinedFaq = existingFaqStr
-              ? `${existingFaqStr},\n${newFaqsFormatted}`
-              : `\n${newFaqsFormatted}\n    `;
+            const combinedFaq = combineFaqArrayContent(existingFaqStr, newFaqsFormatted);
 
             updatedBlock =
               updatedBlock.substring(0, faqBounds.arrayStart) +
