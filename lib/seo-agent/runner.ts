@@ -1029,7 +1029,7 @@ export class SeoAgentRunner {
               // Guardrail: Skip suspicious or malformed recommendation without poisoning the batch
               if (
                 !semanticResult ||
-                (!semanticResult.seoTitle && !semanticResult.seoDescription && !semanticResult.internalLinkSuggestions)
+                (!semanticResult.seoTitle && !semanticResult.seoDescription && !(semanticResult.internalLinkSuggestions?.length) && !(semanticResult.faqs?.length))
               ) {
                 console.log(`   [Guardrail] Skipping /${opp.pageSlug}: Malformed or empty AI recommendation.`);
                 const skipAudit: SeoAuditRecord = {
@@ -1051,22 +1051,22 @@ export class SeoAgentRunner {
               const metadataLimits = SEO_AGENT_CONFIG.METADATA;
               const safeSemanticResult: SemanticOptimizationResult = {
                 ...semanticResult,
-                seoTitle: semanticResult.seoTitle
+                seoTitle: semanticResult.seoTitle?.trim()
                   ? normalizeSeoText(
                       semanticResult.seoTitle,
                       realTool.seoTitle,
                       metadataLimits.MIN_TITLE_LENGTH,
                       metadataLimits.MAX_TITLE_LENGTH
                     )
-                  : semanticResult.seoTitle,
-                seoDescription: semanticResult.seoDescription
+                  : undefined,
+                seoDescription: semanticResult.seoDescription?.trim()
                   ? normalizeSeoText(
                       semanticResult.seoDescription,
                       realTool.seoDescription,
                       metadataLimits.MIN_DESCRIPTION_LENGTH,
                       metadataLimits.MAX_DESCRIPTION_LENGTH
                     )
-                  : semanticResult.seoDescription,
+                  : undefined,
                 faqs: sanitizeFaqItems(semanticResult.faqs),
               };
 
@@ -1189,7 +1189,7 @@ export class SeoAgentRunner {
                 seoDescription: safeSemanticResult.seoDescription,
                 faqs: safeSemanticResult.faqs,
                 faq: safeSemanticResult.faqs,
-                relatedTools: semanticResult.internalLinkSuggestions,
+                relatedTools: safeSemanticResult.internalLinkSuggestions,
                 titleWasPatched: opp.proposedAction.type === "TITLE_OPTIMIZATION",
                 descWasPatched: opp.proposedAction.type === "DESCRIPTION_OPTIMIZATION",
               });
