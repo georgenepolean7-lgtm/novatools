@@ -101,7 +101,12 @@ export const privacyTools: ToolDefinition[] = [
       { step: 2, title: "Enter Message Payload", instruction: "Input request body or message." },
       { step: 3, title: "Generate HMAC", instruction: "Click Execute to compute hexadecimal HMAC digest." },
     ],
-    faq: [{ question: "Is my secret key sent to any server?", answer: "No, the HMAC is signed locally in your browser using the native Web Crypto API." }],
+    faq: [
+{ question: "Is my secret key sent to any server?", answer: "No, the HMAC is signed locally in your browser using the native Web Crypto API." },
+{ question: "Does HMAC Generator (SHA-256, SHA-512, SHA-384) support web crypto subtle api?", answer: "Yes. HMAC Generator (SHA-256, SHA-512, SHA-384) provides web crypto subtle api natively in your browser with real-time feedback." },
+      { question: "Does HMAC Generator (SHA-256, SHA-512, SHA-384) support supports sha-256, sha-512, sha-384?", answer: "Yes. HMAC Generator (SHA-256, SHA-512, SHA-384) provides supports sha-256, sha-512, sha-384 natively in your browser with real-time feedback." },
+      { question: "Does HMAC Generator (SHA-256, SHA-512, SHA-384) support secret key kept 100% in browser memory?", answer: "Yes. HMAC Generator (SHA-256, SHA-512, SHA-384) provides secret key kept 100% in browser memory natively in your browser with real-time feedback." }
+    ],
     relatedTools: ["hash-generator", "jwt-decoder", "uuid-generator", "password-generator", "password-strength-checker", "uuid-validator-parser"],
     seoTitle: "HMAC Generator (SHA-256, SHA-512, SHA-384)",
     seoDescription: "Generate Keyed-Hash Message Authentication Codes (HMAC) using Web Crypto SubtleCrypto API. Free, fast in-browser data utility with immediate results on.",
@@ -561,7 +566,12 @@ export const privacyTools: ToolDefinition[] = [
       { step: 1, title: "Enter Plain Text", instruction: "Input text to encode." },
       { step: 2, title: "Encode", instruction: "Click Execute to generate Base58 string." },
     ],
-    faq: [{ question: "Why does Base58 omit 0, O, I, and l?", answer: "To eliminate human visual transcription errors between zero/O and uppercase I/lowercase L." }],
+    faq: [
+{ question: "Why does Base58 omit 0, O, I, and l?", answer: "To eliminate human visual transcription errors between zero/O and uppercase I/lowercase L." },
+{ question: "Does Base58 Text Encoder (Bitcoin & IPFS) support omits 0, o, i, and l to prevent typos?", answer: "Yes. Base58 Text Encoder (Bitcoin & IPFS) provides omits 0, o, i, and l to prevent typos natively in your browser with real-time feedback." },
+      { question: "Does Base58 Text Encoder (Bitcoin & IPFS) support standard bitcoin base58 alphabet?", answer: "Yes. Base58 Text Encoder (Bitcoin & IPFS) provides standard bitcoin base58 alphabet natively in your browser with real-time feedback." },
+      { question: "Does Base58 Text Encoder (Bitcoin & IPFS) support instant copy?", answer: "Yes. Base58 Text Encoder (Bitcoin & IPFS) provides instant copy natively in your browser with real-time feedback." }
+    ],
     relatedTools: ["base58-decoder", "base64-encoder", "base32-encoder"],
     seoTitle: "Base58 Text Encoder (Bitcoin & IPFS)",
     seoDescription: "Encode text into Base58 notation, omitting confusing visual characters (0, O, I, l). Free, fast in-browser data utility with immediate results on Nova.",
@@ -596,7 +606,12 @@ export const privacyTools: ToolDefinition[] = [
       { step: 1, title: "Paste Base58 String", instruction: "Input Base58 encoded text." },
       { step: 2, title: "Decode", instruction: "Click Execute to read decoded plain text." },
     ],
-    faq: [{ question: "What happens if an invalid character like '0' is entered?", answer: "An error message will highlight the invalid non-Base58 character." }],
+    faq: [
+{ question: "What happens if an invalid character like '0' is entered?", answer: "An error message will highlight the invalid non-Base58 character." },
+{ question: "Does Base58 Text Decoder (Bitcoin & IPFS) support validates base58 character alphabet?", answer: "Yes. Base58 Text Decoder (Bitcoin & IPFS) provides validates base58 character alphabet natively in your browser with real-time feedback." },
+      { question: "Does Base58 Text Decoder (Bitcoin & IPFS) support utf-8 multi-byte decoding?", answer: "Yes. Base58 Text Decoder (Bitcoin & IPFS) provides utf-8 multi-byte decoding natively in your browser with real-time feedback." },
+      { question: "Does Base58 Text Decoder (Bitcoin & IPFS) support instant execution?", answer: "Yes. Base58 Text Decoder (Bitcoin & IPFS) provides instant execution natively in your browser with real-time feedback." }
+    ],
     relatedTools: ["base58-encoder", "base32-decoder", "base64-decoder"],
     seoTitle: "Base58 Text Decoder (Bitcoin & IPFS)",
     seoDescription: "Decode Bitcoin and IPFS Base58 alphanumeric strings back into readable UTF-8 text. Free, fast in-browser data utility with immediate results on Nova Tools.",

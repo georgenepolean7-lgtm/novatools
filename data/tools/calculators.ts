@@ -834,7 +834,7 @@ export const calculatorTools: ToolDefinition[] = [
       { question: "Does CAGR Calculator (Compound Annual Growth Rate) support instant calculation?", answer: "Yes. CAGR Calculator (Compound Annual Growth Rate) provides instant calculation natively in your browser with real-time feedback." }
     ],
     relatedTools: ["sip-calculator", "compound-interest-calculator"],
-    seoTitle: "CAGR Calculator - Annual Growth Rate",
+    seoTitle: "CAGR Calculator (Compound Annual Growth Rate) - Free",
     seoDescription: "Calculate Compound Annual Growth Rate (CAGR) for stocks, mutual funds, and business revenues. Instant client-side calculations with accurate real-time.",
     canonicalUrl: "/cagr-calculator",
     processingType: "client",

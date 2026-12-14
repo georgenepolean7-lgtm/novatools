@@ -259,7 +259,12 @@ export const textTools: ToolDefinition[] = [
       { step: 2, title: "Select Mode", instruction: "Click Reverse Characters, Reverse Words, or Reverse Lines." },
       { step: 3, title: "Copy", instruction: "Copy the inverted text." },
     ],
-    faq: [{ question: "Does it break emojis when reversing characters?", answer: "No, it uses Array.from code-point iteration to preserve multi-byte emoji integrity." }],
+    faq: [
+{ question: "Does it break emojis when reversing characters?", answer: "No, it uses Array.from code-point iteration to preserve multi-byte emoji integrity." },
+{ question: "Does Text Reverser (Characters, Words & Lines) support reverse characters, words, or lines?", answer: "Yes. Text Reverser (Characters, Words & Lines) provides reverse characters, words, or lines natively in your browser with real-time feedback." },
+      { question: "Does Text Reverser (Characters, Words & Lines) support unicode surrogate pair safe?", answer: "Yes. Text Reverser (Characters, Words & Lines) provides unicode surrogate pair safe natively in your browser with real-time feedback." },
+      { question: "Does Text Reverser (Characters, Words & Lines) support instant execution?", answer: "Yes. Text Reverser (Characters, Words & Lines) provides instant execution natively in your browser with real-time feedback." }
+    ],
     relatedTools: ["sort-lines", "case-converter", "remove-duplicate-lines", "word-frequency-counter", "character-frequency-analyzer"],
     seoTitle: "Text Reverser (Characters, Words & Lines)",
     seoDescription: "Reverse character order (mirror text), reverse words, or reverse line sequences. Free, fast in-browser data utility with immediate results on Nova Tools.",
@@ -295,7 +300,12 @@ export const textTools: ToolDefinition[] = [
       { step: 2, title: "Paste Text", instruction: "Input full text content." },
       { step: 3, title: "Process", instruction: "Click Process to substitute and view replacement count." },
     ],
-    faq: [{ question: "Can I use regular expressions?", answer: "Yes, toggle the Regular Expression option to use standard JavaScript regex syntax." }],
+    faq: [
+{ question: "Can I use regular expressions?", answer: "Yes, toggle the Regular Expression option to use standard JavaScript regex syntax." },
+{ question: "Does Find and Replace Text (Regex & Whole Word) support regex pattern support?", answer: "Yes. Find and Replace Text (Regex & Whole Word) provides regex pattern support natively in your browser with real-time feedback." },
+      { question: "Does Find and Replace Text (Regex & Whole Word) support match case and whole-word toggles?", answer: "Yes. Find and Replace Text (Regex & Whole Word) provides match case and whole-word toggles natively in your browser with real-time feedback." },
+      { question: "Does Find and Replace Text (Regex & Whole Word) support match counter?", answer: "Yes. Find and Replace Text (Regex & Whole Word) provides match counter natively in your browser with real-time feedback." }
+    ],
     relatedTools: ["remove-empty-lines", "text-cleaner", "remove-duplicate-lines", "sort-lines", "word-frequency-counter"],
     seoTitle: "Find and Replace Text (Regex & Whole Word)",
     seoDescription: "Find and replace words, substrings, and regular expression patterns with case sensitivity and match count. Free, fast in-browser data utility with.",
@@ -692,7 +702,7 @@ export const textTools: ToolDefinition[] = [
     ],
     faq: [{ question: "Why are some words lowercase in Title Case?", answer: "Articles, coordinating conjunctions, and short prepositions are kept lowercase according to Chicago and AP style manuals." }],
     relatedTools: ["sentence-case-converter", "case-converter", "remove-duplicate-lines", "sort-lines", "word-frequency-counter", "character-frequency-analyzer", "reading-time-estimator", "slug-generator"],
-    seoTitle: "Title Case Converter (AP & Chicago Style)",
+    seoTitle: "Title Case Converter (AP & Chicago Style) - Free Text Tool",
     seoDescription: "Convert article headlines and book titles into formal Title Case, smartly lowercasing minor prepositions. Free, fast in-browser data utility with.",
     canonicalUrl: "/title-case-converter",
     processingType: "client",
