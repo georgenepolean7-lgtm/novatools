@@ -108,7 +108,7 @@ export const privacyTools: ToolDefinition[] = [
       { question: "Does HMAC Generator (SHA-256, SHA-512, SHA-384) support secret key kept 100% in browser memory?", answer: "Yes. HMAC Generator (SHA-256, SHA-512, SHA-384) provides secret key kept 100% in browser memory natively in your browser with real-time feedback." }
     ],
     relatedTools: ["hash-generator", "jwt-decoder", "uuid-generator", "password-generator", "password-strength-checker", "uuid-validator-parser"],
-    seoTitle: "HMAC Generator (SHA-256, SHA-512, SHA-384)",
+    seoTitle: "HMAC Generator (SHA-256, SHA-512, SHA-384) - Free Privacy Tool",
     seoDescription: "Generate Keyed-Hash Message Authentication Codes (HMAC) using Web Crypto SubtleCrypto API. Free, fast in-browser data utility with immediate results on.",
     canonicalUrl: "/hmac-generator",
     processingType: "client",
@@ -573,7 +573,7 @@ export const privacyTools: ToolDefinition[] = [
       { question: "Does Base58 Text Encoder (Bitcoin & IPFS) support instant copy?", answer: "Yes. Base58 Text Encoder (Bitcoin & IPFS) provides instant copy natively in your browser with real-time feedback." }
     ],
     relatedTools: ["base58-decoder", "base64-encoder", "base32-encoder"],
-    seoTitle: "Base58 Text Encoder (Bitcoin & IPFS)",
+    seoTitle: "Base58 Text Encoder (Bitcoin & IPFS) - Free Privacy Tool | Nova",
     seoDescription: "Encode text into Base58 notation, omitting confusing visual characters (0, O, I, l). Free, fast in-browser data utility with immediate results on Nova.",
     canonicalUrl: "/base58-encoder",
     processingType: "client",
@@ -613,7 +613,7 @@ export const privacyTools: ToolDefinition[] = [
       { question: "Does Base58 Text Decoder (Bitcoin & IPFS) support instant execution?", answer: "Yes. Base58 Text Decoder (Bitcoin & IPFS) provides instant execution natively in your browser with real-time feedback." }
     ],
     relatedTools: ["base58-encoder", "base32-decoder", "base64-decoder"],
-    seoTitle: "Base58 Text Decoder (Bitcoin & IPFS)",
+    seoTitle: "Base58 Text Decoder (Bitcoin & IPFS) - Free Privacy Tool | Nova",
     seoDescription: "Decode Bitcoin and IPFS Base58 alphanumeric strings back into readable UTF-8 text. Free, fast in-browser data utility with immediate results on Nova Tools.",
     canonicalUrl: "/base58-decoder",
     processingType: "client",

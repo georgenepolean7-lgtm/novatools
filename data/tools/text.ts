@@ -266,7 +266,7 @@ export const textTools: ToolDefinition[] = [
       { question: "Does Text Reverser (Characters, Words & Lines) support instant execution?", answer: "Yes. Text Reverser (Characters, Words & Lines) provides instant execution natively in your browser with real-time feedback." }
     ],
     relatedTools: ["sort-lines", "case-converter", "remove-duplicate-lines", "word-frequency-counter", "character-frequency-analyzer"],
-    seoTitle: "Text Reverser (Characters, Words & Lines)",
+    seoTitle: "Text Reverser (Characters, Words & Lines) - Free Text Tool",
     seoDescription: "Reverse character order (mirror text), reverse words, or reverse line sequences. Free, fast in-browser data utility with immediate results on Nova Tools.",
     canonicalUrl: "/text-reverser",
     processingType: "client",
@@ -307,7 +307,7 @@ export const textTools: ToolDefinition[] = [
       { question: "Does Find and Replace Text (Regex & Whole Word) support match counter?", answer: "Yes. Find and Replace Text (Regex & Whole Word) provides match counter natively in your browser with real-time feedback." }
     ],
     relatedTools: ["remove-empty-lines", "text-cleaner", "remove-duplicate-lines", "sort-lines", "word-frequency-counter"],
-    seoTitle: "Find and Replace Text (Regex & Whole Word)",
+    seoTitle: "Find and Replace Text (Regex & Whole Word) - Free Text Tool",
     seoDescription: "Find and replace words, substrings, and regular expression patterns with case sensitivity and match count. Free, fast in-browser data utility with.",
     canonicalUrl: "/find-and-replace-text",
     processingType: "client",

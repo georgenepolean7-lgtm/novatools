@@ -630,7 +630,7 @@ export const dataTools: ToolDefinition[] = [
       { question: "Does JSON Flattener (Nested to Dot Notation) support preserves primitive types?", answer: "Yes. JSON Flattener (Nested to Dot Notation) provides preserves primitive types natively in your browser with real-time feedback." }
     ],
     relatedTools: ["json-unflattener", "json-to-csv", "json-key-sorter"],
-    seoTitle: "JSON Flattener (Nested to Dot Notation)",
+    seoTitle: "JSON Flattener (Nested to Dot Notation) - Free Data Tool | Nova",
     seoDescription: "Flatten deeply nested JSON objects and arrays into single-level dot-notation key paths (e.g. user.address.city). Free, fast in-browser data utility with.",
     canonicalUrl: "/json-flattener",
     processingType: "client",
