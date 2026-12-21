@@ -109,7 +109,7 @@ export const educationTools: ToolDefinition[] = [
     ],
     relatedTools: ["gpa-calculator", "word-counter", "text-cleaner"],
     seoTitle: "Citation Generator (APA, MLA, Chicago) Online | Nova Tools",
-    seoDescription: "Generate APA, MLA, and Chicago style citations online. Create clean academic references and bibliographies in your browser.",
+    seoDescription: "Generate formatted academic citations in APA 7th, MLA 8th, and Chicago styles for books and websites. Free, fast in-browser data utility with immediate.",
     canonicalUrl: "/citation-generator",
     processingType: "client",
     privacyMessage: "100% private in-browser generation.",
