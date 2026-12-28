@@ -502,7 +502,7 @@ export const textTools: ToolDefinition[] = [
     faq: [
 { question: "Does it extract decimal numbers like 19.99?", answer: "Yes, it extracts both whole integers and decimal fractions." },
       { question: "Does Number & Currency Extractor support extracts integers and decimal numbers?", answer: "Yes. Number & Currency Extractor provides extracts integers and decimal numbers natively in your browser with real-time feedback." },
-      { question: "Does Number & Currency Extractor support supports negative numbers?", answer: "Yes. Number & Currency Extractor provides supports negative numbers natively in your browser with real-time feedback." },
+      { question: "Does Number & Currency Extractor support negative numbers?", answer: "Yes. Number & Currency Extractor supports negative numbers natively in your browser with real-time feedback." },
       { question: "Does Number & Currency Extractor support total matches counter?", answer: "Yes. Number & Currency Extractor provides total matches counter natively in your browser with real-time feedback." }
     ],
     relatedTools: ["extract-emails", "extract-urls"],

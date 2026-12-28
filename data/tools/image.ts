@@ -23,7 +23,7 @@ export const imageTools: ToolDefinition[] = [
     faq: [
 { question: "Is my photo uploaded to a server?", answer: "No, compression runs 100% on your device using HTML5 Canvas." },
       { question: "Does Compress Image (JPG, PNG, WebP) support exact target kb size control?", answer: "Yes. Compress Image (JPG, PNG, WebP) provides exact target kb size control natively in your browser with real-time feedback." },
-      { question: "Does Compress Image (JPG, PNG, WebP) support supports jpg, png, and webp?", answer: "Yes. Compress Image (JPG, PNG, WebP) provides supports jpg, png, and webp natively in your browser with real-time feedback." },
+      { question: "Does Compress Image (JPG, PNG, WebP) support jpg, png, and webp?", answer: "Yes. Compress Image (JPG, PNG, WebP) supports jpg, png, and webp natively in your browser with real-time feedback." },
       { question: "Does Compress Image (JPG, PNG, WebP) support side-by-side preview?", answer: "Yes. Compress Image (JPG, PNG, WebP) provides side-by-side preview natively in your browser with real-time feedback." }
     ],
     relatedTools: ["image-resizer", "signature-resizer", "image-cropper", "webp-converter"],

@@ -23,7 +23,7 @@ export const fileTools: ToolDefinition[] = [
     faq: [
 { question: "Are large 1GB+ files uploaded?", answer: "No, files are streamed block-by-block directly through your browser's cryptographic hardware API." },
       { question: "Does File Checksum & SHA-256 Verifier support local file streaming via web crypto api?", answer: "Yes. File Checksum & SHA-256 Verifier provides local file streaming via web crypto api natively in your browser with real-time feedback." },
-      { question: "Does File Checksum & SHA-256 Verifier support supports multi-gigabyte files?", answer: "Yes. File Checksum & SHA-256 Verifier provides supports multi-gigabyte files natively in your browser with real-time feedback." },
+      { question: "Does File Checksum & SHA-256 Verifier support multi-gigabyte files?", answer: "Yes. File Checksum & SHA-256 Verifier supports multi-gigabyte files natively in your browser with real-time feedback." },
       { question: "Does File Checksum & SHA-256 Verifier support zero network upload?", answer: "Yes. File Checksum & SHA-256 Verifier provides zero network upload natively in your browser with real-time feedback." }
     ],
     relatedTools: ["hash-generator", "password-generator"],

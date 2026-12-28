@@ -336,7 +336,7 @@ export const pdfTools: ToolDefinition[] = [
     ],
     faq: [
 { question: "Is the output compliant with standard HTML5?", answer: "Yes, it produces clean semantic `<article>`, `<h1>`-`<h3>`, `<p>`, `<strong>`, and `<code>` tags." },
-      { question: "Does Markdown to HTML Converter & Live Preview support supports gfm syntax (headers, code blocks, bold, lists)?", answer: "Yes. Markdown to HTML Converter & Live Preview provides supports gfm syntax (headers, code blocks, bold, lists) natively in your browser with real-time feedback." },
+      { question: "Does Markdown to HTML Converter & Live Preview support gfm syntax (headers, code blocks, bold, lists)?", answer: "Yes. Markdown to HTML Converter & Live Preview supports gfm syntax (headers, code blocks, bold, lists) natively in your browser with real-time feedback." },
       { question: "Does Markdown to HTML Converter & Live Preview support live preview panel?", answer: "Yes. Markdown to HTML Converter & Live Preview provides live preview panel natively in your browser with real-time feedback." },
       { question: "Does Markdown to HTML Converter & Live Preview support one-click copy?", answer: "Yes. Markdown to HTML Converter & Live Preview provides one-click copy natively in your browser with real-time feedback." }
     ],

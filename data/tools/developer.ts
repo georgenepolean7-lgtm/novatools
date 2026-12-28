@@ -228,7 +228,7 @@ export const developerTools: ToolDefinition[] = [
     ],
     faq: [
 { question: "Does it support non-English characters?", answer: "Yes, it handles full UTF-8 Unicode characters safely." },
-      { question: "Does Base64 Text Encoder support supports utf-8 & unicode?", answer: "Yes. Base64 Text Encoder provides supports utf-8 & unicode natively in your browser with real-time feedback." },
+      { question: "Does Base64 Text Encoder support utf-8 & unicode?", answer: "Yes. Base64 Text Encoder supports utf-8 & unicode natively in your browser with real-time feedback." },
       { question: "Does Base64 Text Encoder support instant one-click copy?", answer: "Yes. Base64 Text Encoder provides instant one-click copy natively in your browser with real-time feedback." },
       { question: "Does Base64 Text Encoder support zero character distortion?", answer: "Yes. Base64 Text Encoder provides zero character distortion natively in your browser with real-time feedback." }
     ],
@@ -432,7 +432,7 @@ export const developerTools: ToolDefinition[] = [
     ],
     faq: [
 { question: "Is SHA-256 reversible?", answer: "No, cryptographic hash functions are one-way algorithms designed to be irreversible." },
-      { question: "Does SHA-256 & Hash Generator support supports sha-256, sha-512, sha-1?", answer: "Yes. SHA-256 & Hash Generator provides supports sha-256, sha-512, sha-1 natively in your browser with real-time feedback." },
+      { question: "Does SHA-256 & Hash Generator support sha-256, sha-512, sha-1?", answer: "Yes. SHA-256 & Hash Generator supports sha-256, sha-512, sha-1 natively in your browser with real-time feedback." },
       { question: "Does SHA-256 & Hash Generator support web crypto api speed?", answer: "Yes. SHA-256 & Hash Generator provides web crypto api speed natively in your browser with real-time feedback." },
       { question: "Does SHA-256 & Hash Generator support one-click copy?", answer: "Yes. SHA-256 & Hash Generator provides one-click copy natively in your browser with real-time feedback." }
     ],
@@ -632,7 +632,7 @@ export const developerTools: ToolDefinition[] = [
     ],
     faq: [
 { question: "Does it require the '#' symbol?", answer: "Both '#3B82F6' and '3B82F6' are automatically accepted." },
-      { question: "Does Hex to RGB Color Converter support supports 3 and 6 digit hex?", answer: "Yes. Hex to RGB Color Converter provides supports 3 and 6 digit hex natively in your browser with real-time feedback." },
+      { question: "Does Hex to RGB Color Converter support 3 and 6 digit hex?", answer: "Yes. Hex to RGB Color Converter supports 3 and 6 digit hex natively in your browser with real-time feedback." },
       { question: "Does Hex to RGB Color Converter support outputs rgb and rgba?", answer: "Yes. Hex to RGB Color Converter provides outputs rgb and rgba natively in your browser with real-time feedback." },
       { question: "Does Hex to RGB Color Converter support instant copy?", answer: "Yes. Hex to RGB Color Converter provides instant copy natively in your browser with real-time feedback." }
     ],
@@ -1467,7 +1467,7 @@ export const developerTools: ToolDefinition[] = [
     ],
     faq: [
 { question: "Does this alter string literals inside code?", answer: "It targets only leading line indentation without modifying string contents inside lines." },
-      { question: "Does Code Indentation Converter (Spaces ↔ Tabs) support supports 2 spaces, 4 spaces, and tabs (\\t)?", answer: "Yes. Code Indentation Converter (Spaces ↔ Tabs) provides supports 2 spaces, 4 spaces, and tabs (\\t) natively in your browser with real-time feedback." },
+      { question: "Does Code Indentation Converter (Spaces ↔ Tabs) support 2 spaces, 4 spaces, and tabs (\\t)?", answer: "Yes. Code Indentation Converter (Spaces ↔ Tabs) supports 2 spaces, 4 spaces, and tabs (\\t) natively in your browser with real-time feedback." },
       { question: "Does Code Indentation Converter (Spaces ↔ Tabs) support trims trailing whitespace?", answer: "Yes. Code Indentation Converter (Spaces ↔ Tabs) provides trims trailing whitespace natively in your browser with real-time feedback." },
       { question: "Does Code Indentation Converter (Spaces ↔ Tabs) support preserves inner code formatting?", answer: "Yes. Code Indentation Converter (Spaces ↔ Tabs) provides preserves inner code formatting natively in your browser with real-time feedback." }
     ],

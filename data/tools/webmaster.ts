@@ -22,7 +22,7 @@ export const webmasterTools: ToolDefinition[] = [
     ],
     faq: [
 { question: "How many usable hosts are in a /24 subnet?", answer: "A /24 subnet has 256 total IP addresses and 254 usable host addresses (subtracting network and broadcast IPs)." },
-      { question: "Does CIDR Subnet Calculator (IPv4) support supports /0 through /32 cidr prefixes?", answer: "Yes. CIDR Subnet Calculator (IPv4) provides supports /0 through /32 cidr prefixes natively in your browser with real-time feedback." },
+      { question: "Does CIDR Subnet Calculator (IPv4) support /0 through /32 cidr prefixes?", answer: "Yes. CIDR Subnet Calculator (IPv4) supports /0 through /32 cidr prefixes natively in your browser with real-time feedback." },
       { question: "Does CIDR Subnet Calculator (IPv4) support computes netmask, total ips, usable hosts?", answer: "Yes. CIDR Subnet Calculator (IPv4) provides computes netmask, total ips, usable hosts natively in your browser with real-time feedback." },
       { question: "Does CIDR Subnet Calculator (IPv4) support class a/b/c detection?", answer: "Yes. CIDR Subnet Calculator (IPv4) provides class a/b/c detection natively in your browser with real-time feedback." }
     ],

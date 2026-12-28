@@ -24,7 +24,7 @@ export const tamilTools: ToolDefinition[] = [
 { question: "Why convert BAMINI to Unicode?", answer: "Unicode works on all phones, web browsers, social media, and modern operating systems without installing legacy fonts." },
       { question: "Does BAMINI to Tamil Unicode Converter support instant conversion?", answer: "Yes. BAMINI to Tamil Unicode Converter provides instant conversion natively in your browser with real-time feedback." },
       { question: "Does BAMINI to Tamil Unicode Converter support full bamini glyph mapping?", answer: "Yes. BAMINI to Tamil Unicode Converter provides full bamini glyph mapping natively in your browser with real-time feedback." },
-      { question: "Does BAMINI to Tamil Unicode Converter support supports large paragraphs?", answer: "Yes. BAMINI to Tamil Unicode Converter provides supports large paragraphs natively in your browser with real-time feedback." }
+      { question: "Does BAMINI to Tamil Unicode Converter support large paragraphs?", answer: "Yes. BAMINI to Tamil Unicode Converter supports large paragraphs natively in your browser with real-time feedback." }
     ],
     relatedTools: ["tamil-image-to-text", "tanglish-to-tamil-transliteration", "tamil-character-counter"],
     seoTitle: "BAMINI to Tamil Unicode Converter Online | Nova Tools",
@@ -64,7 +64,7 @@ export const tamilTools: ToolDefinition[] = [
     faq: [
 { question: "Can I use this for social media posts?", answer: "Yes, the output is standard UTF-8 Tamil text that pastes directly into WhatsApp, Instagram, Facebook, and Word." },
       { question: "Does Tanglish to Tamil Transliteration support phonetic conversion?", answer: "Yes. Tanglish to Tamil Transliteration provides phonetic conversion natively in your browser with real-time feedback." },
-      { question: "Does Tanglish to Tamil Transliteration support supports everyday words?", answer: "Yes. Tanglish to Tamil Transliteration provides supports everyday words natively in your browser with real-time feedback." },
+      { question: "Does Tanglish to Tamil Transliteration support everyday words?", answer: "Yes. Tanglish to Tamil Transliteration supports everyday words natively in your browser with real-time feedback." },
       { question: "Does Tanglish to Tamil Transliteration support instant one-click copy?", answer: "Yes. Tanglish to Tamil Transliteration provides instant one-click copy natively in your browser with real-time feedback." }
     ],
     relatedTools: ["tamil-image-to-text", "bamini-to-unicode-converter", "tamil-word-sentence-counter"],

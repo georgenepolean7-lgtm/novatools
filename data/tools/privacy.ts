@@ -104,7 +104,7 @@ export const privacyTools: ToolDefinition[] = [
     faq: [
 { question: "Is my secret key sent to any server?", answer: "No, the HMAC is signed locally in your browser using the native Web Crypto API." },
 { question: "Does HMAC Generator (SHA-256, SHA-512, SHA-384) support web crypto subtle api?", answer: "Yes. HMAC Generator (SHA-256, SHA-512, SHA-384) provides web crypto subtle api natively in your browser with real-time feedback." },
-      { question: "Does HMAC Generator (SHA-256, SHA-512, SHA-384) support supports sha-256, sha-512, sha-384?", answer: "Yes. HMAC Generator (SHA-256, SHA-512, SHA-384) provides supports sha-256, sha-512, sha-384 natively in your browser with real-time feedback." },
+      { question: "Does HMAC Generator (SHA-256, SHA-512, SHA-384) support sha-256, sha-512, sha-384?", answer: "Yes. HMAC Generator (SHA-256, SHA-512, SHA-384) supports sha-256, sha-512, sha-384 natively in your browser with real-time feedback." },
       { question: "Does HMAC Generator (SHA-256, SHA-512, SHA-384) support secret key kept 100% in browser memory?", answer: "Yes. HMAC Generator (SHA-256, SHA-512, SHA-384) provides secret key kept 100% in browser memory natively in your browser with real-time feedback." }
     ],
     relatedTools: ["hash-generator", "jwt-decoder", "uuid-generator", "password-generator", "password-strength-checker", "uuid-validator-parser"],
@@ -183,7 +183,7 @@ export const privacyTools: ToolDefinition[] = [
     ],
     faq: [
 { question: "How many usable hosts are in a /24 subnet?", answer: "254 usable host addresses (256 total minus network and broadcast addresses)." },
-      { question: "Does IPv4 Subnet Calculator (CIDR) support supports /0 through /32 cidr prefixes?", answer: "Yes. IPv4 Subnet Calculator (CIDR) provides supports /0 through /32 cidr prefixes natively in your browser with real-time feedback." },
+      { question: "Does IPv4 Subnet Calculator (CIDR) support /0 through /32 cidr prefixes?", answer: "Yes. IPv4 Subnet Calculator (CIDR) supports /0 through /32 cidr prefixes natively in your browser with real-time feedback." },
       { question: "Does IPv4 Subnet Calculator (CIDR) support computes usable ip boundaries?", answer: "Yes. IPv4 Subnet Calculator (CIDR) provides computes usable ip boundaries natively in your browser with real-time feedback." },
       { question: "Does IPv4 Subnet Calculator (CIDR) support wildcard mask calculation?", answer: "Yes. IPv4 Subnet Calculator (CIDR) provides wildcard mask calculation natively in your browser with real-time feedback." }
     ],

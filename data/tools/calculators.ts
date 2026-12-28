@@ -187,7 +187,7 @@ export const calculatorTools: ToolDefinition[] = [
     ],
     faq: [
 { question: "How is percentage calculated?", answer: "Percentage = (Part / Whole) x 100." },
-      { question: "Does Percentage Calculator support supports multiple percentage modes?", answer: "Yes. Percentage Calculator provides supports multiple percentage modes natively in your browser with real-time feedback." },
+      { question: "Does Percentage Calculator support multiple percentage modes?", answer: "Yes. Percentage Calculator supports multiple percentage modes natively in your browser with real-time feedback." },
       { question: "Does Percentage Calculator support instant calculation?", answer: "Yes. Percentage Calculator provides instant calculation natively in your browser with real-time feedback." },
       { question: "Does Percentage Calculator support high precision?", answer: "Yes. Percentage Calculator provides high precision natively in your browser with real-time feedback." }
     ],
@@ -624,7 +624,7 @@ export const calculatorTools: ToolDefinition[] = [
     ],
     faq: [
 { question: "What is standard overtime multiplier?", answer: "1.5x (time-and-a-half) is standard in most labor regulations for hours worked beyond 40 hours per week." },
-      { question: "Does Overtime Pay & Wage Calculator support supports 1.5x and 2.0x multipliers?", answer: "Yes. Overtime Pay & Wage Calculator provides supports 1.5x and 2.0x multipliers natively in your browser with real-time feedback." },
+      { question: "Does Overtime Pay & Wage Calculator support 1.5x and 2.0x multipliers?", answer: "Yes. Overtime Pay & Wage Calculator supports 1.5x and 2.0x multipliers natively in your browser with real-time feedback." },
       { question: "Does Overtime Pay & Wage Calculator support separates regular vs overtime earnings?", answer: "Yes. Overtime Pay & Wage Calculator provides separates regular vs overtime earnings natively in your browser with real-time feedback." },
       { question: "Does Overtime Pay & Wage Calculator support instant calculation?", answer: "Yes. Overtime Pay & Wage Calculator provides instant calculation natively in your browser with real-time feedback." }
     ],
@@ -1075,7 +1075,7 @@ export const calculatorTools: ToolDefinition[] = [
     ],
     faq: [
 { question: "How many feet are in a meter?", answer: "1 meter is approximately 3.28084 feet." },
-      { question: "Does Length & Distance Unit Converter support supports km, m, cm, mm, ft, in, mi?", answer: "Yes. Length & Distance Unit Converter provides supports km, m, cm, mm, ft, in, mi natively in your browser with real-time feedback." },
+      { question: "Does Length & Distance Unit Converter support km, m, cm, mm, ft, in, mi?", answer: "Yes. Length & Distance Unit Converter supports km, m, cm, mm, ft, in, mi natively in your browser with real-time feedback." },
       { question: "Does Length & Distance Unit Converter support high decimal precision?", answer: "Yes. Length & Distance Unit Converter provides high decimal precision natively in your browser with real-time feedback." },
       { question: "Does Length & Distance Unit Converter support instant conversion?", answer: "Yes. Length & Distance Unit Converter provides instant conversion natively in your browser with real-time feedback." }
     ],
@@ -1116,7 +1116,7 @@ export const calculatorTools: ToolDefinition[] = [
     ],
     faq: [
 { question: "How many pounds in a kilogram?", answer: "1 kilogram equals approximately 2.20462 pounds." },
-      { question: "Does Weight & Mass Unit Converter support supports kg, g, mg, lb, oz?", answer: "Yes. Weight & Mass Unit Converter provides supports kg, g, mg, lb, oz natively in your browser with real-time feedback." },
+      { question: "Does Weight & Mass Unit Converter support kg, g, mg, lb, oz?", answer: "Yes. Weight & Mass Unit Converter supports kg, g, mg, lb, oz natively in your browser with real-time feedback." },
       { question: "Does Weight & Mass Unit Converter support accurate conversion constants?", answer: "Yes. Weight & Mass Unit Converter provides accurate conversion constants natively in your browser with real-time feedback." },
       { question: "Does Weight & Mass Unit Converter support instant result?", answer: "Yes. Weight & Mass Unit Converter provides instant result natively in your browser with real-time feedback." }
     ],
@@ -1157,7 +1157,7 @@ export const calculatorTools: ToolDefinition[] = [
     ],
     faq: [
 { question: "What is the formula to convert Celsius to Fahrenheit?", answer: "°F = (°C x 9/5) + 32." },
-      { question: "Does Temperature Unit Converter support supports celsius, fahrenheit, and kelvin?", answer: "Yes. Temperature Unit Converter provides supports celsius, fahrenheit, and kelvin natively in your browser with real-time feedback." },
+      { question: "Does Temperature Unit Converter support celsius, fahrenheit, and kelvin?", answer: "Yes. Temperature Unit Converter supports celsius, fahrenheit, and kelvin natively in your browser with real-time feedback." },
       { question: "Does Temperature Unit Converter support high accuracy conversion?", answer: "Yes. Temperature Unit Converter provides high accuracy conversion natively in your browser with real-time feedback." },
       { question: "Does Temperature Unit Converter support instant result?", answer: "Yes. Temperature Unit Converter provides instant result natively in your browser with real-time feedback." }
     ],
@@ -1386,7 +1386,7 @@ export const calculatorTools: ToolDefinition[] = [
     ],
     faq: [
 { question: "Does this handle Daylight Saving Time (DST)?", answer: "Yes, standard IANA timezone database rules automatically apply Daylight Saving offsets based on the date." },
-      { question: "Does World Clock & Global Timezone Converter support supports asia/kolkata, utc, america/new_york, europe/london, asia/singapore, asia/tokyo?", answer: "Yes. World Clock & Global Timezone Converter provides supports asia/kolkata, utc, america/new_york, europe/london, asia/singapore, asia/tokyo natively in your browser with real-time feedback." },
+      { question: "Does World Clock & Global Timezone Converter support asia/kolkata, utc, america/new_york, europe/london, asia/singapore, asia/tokyo?", answer: "Yes. World Clock & Global Timezone Converter supports asia/kolkata, utc, america/new_york, europe/london, asia/singapore, asia/tokyo natively in your browser with real-time feedback." },
       { question: "Does World Clock & Global Timezone Converter support daylight saving time aware?", answer: "Yes. World Clock & Global Timezone Converter provides daylight saving time aware natively in your browser with real-time feedback." },
       { question: "Does World Clock & Global Timezone Converter support instant conversion?", answer: "Yes. World Clock & Global Timezone Converter provides instant conversion natively in your browser with real-time feedback." }
     ],

@@ -226,7 +226,7 @@ export const seoTools: ToolDefinition[] = [
     ],
     faq: [
 { question: "Why is JSON-LD preferred over Microdata?", answer: "Google officially recommends JSON-LD because it is decoupled from HTML presentation and easier to maintain." },
-      { question: "Does Schema Markup Generator (JSON-LD) support supports article, organization, faqpage, product?", answer: "Yes. Schema Markup Generator (JSON-LD) provides supports article, organization, faqpage, product natively in your browser with real-time feedback." },
+      { question: "Does Schema Markup Generator (JSON-LD) support article, organization, faqpage, product?", answer: "Yes. Schema Markup Generator (JSON-LD) supports article, organization, faqpage, product natively in your browser with real-time feedback." },
       { question: "Does Schema Markup Generator (JSON-LD) support valid schema.org 2024+ format?", answer: "Yes. Schema Markup Generator (JSON-LD) provides valid schema.org 2024+ format natively in your browser with real-time feedback." },
       { question: "Does Schema Markup Generator (JSON-LD) support instant json-ld copy?", answer: "Yes. Schema Markup Generator (JSON-LD) provides instant json-ld copy natively in your browser with real-time feedback." }
     ],

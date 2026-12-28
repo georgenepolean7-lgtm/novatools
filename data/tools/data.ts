@@ -382,7 +382,7 @@ export const dataTools: ToolDefinition[] = [
     ],
     faq: [
 { question: "Can I use column numbers instead of names?", answer: "Yes, comma-separated 0-indexed column numbers (e.g. 0, 1, 4) work seamlessly." },
-      { question: "Does CSV Column Extractor & Filter support supports column indices (0, 2) or header names (email, name)?", answer: "Yes. CSV Column Extractor & Filter provides supports column indices (0, 2) or header names (email, name) natively in your browser with real-time feedback." },
+      { question: "Does CSV Column Extractor & Filter support column indices (0, 2) or header names (email, name)?", answer: "Yes. CSV Column Extractor & Filter supports column indices (0, 2) or header names (email, name) natively in your browser with real-time feedback." },
       { question: "Does CSV Column Extractor & Filter support preserves rfc 4180 escaping?", answer: "Yes. CSV Column Extractor & Filter provides preserves rfc 4180 escaping natively in your browser with real-time feedback." },
       { question: "Does CSV Column Extractor & Filter support instant download?", answer: "Yes. CSV Column Extractor & Filter provides instant download natively in your browser with real-time feedback." }
     ],
@@ -423,7 +423,7 @@ export const dataTools: ToolDefinition[] = [
     ],
     faq: [
 { question: "Does it re-quote fields containing the new delimiter?", answer: "Yes, fields containing the target delimiter are automatically wrapped in RFC-compliant double quotes." },
-      { question: "Does CSV Delimiter Converter (Comma, Semicolon, Pipe, Tab) support supports comma, semicolon, pipe, and tab?", answer: "Yes. CSV Delimiter Converter (Comma, Semicolon, Pipe, Tab) provides supports comma, semicolon, pipe, and tab natively in your browser with real-time feedback." },
+      { question: "Does CSV Delimiter Converter (Comma, Semicolon, Pipe, Tab) support comma, semicolon, pipe, and tab?", answer: "Yes. CSV Delimiter Converter (Comma, Semicolon, Pipe, Tab) supports comma, semicolon, pipe, and tab natively in your browser with real-time feedback." },
       { question: "Does CSV Delimiter Converter (Comma, Semicolon, Pipe, Tab) support proper rfc 4180 re-quoting?", answer: "Yes. CSV Delimiter Converter (Comma, Semicolon, Pipe, Tab) provides proper rfc 4180 re-quoting natively in your browser with real-time feedback." },
       { question: "Does CSV Delimiter Converter (Comma, Semicolon, Pipe, Tab) support instant output?", answer: "Yes. CSV Delimiter Converter (Comma, Semicolon, Pipe, Tab) provides instant output natively in your browser with real-time feedback." }
     ],
