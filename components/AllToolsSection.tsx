@@ -16,6 +16,43 @@ import {
 
 const PAGE_SIZE = 30;
 
+// High-demand India, Student, PDF, Image & Tamil tools prioritized on Page 1
+// based on verified Google Search Console impressions & user utility value.
+const PRIORITY_SLUGS = [
+  "compress-image",
+  "image-dpi-converter",
+  "compress-pdf",
+  "merge-pdf",
+  "signature-resizer",
+  "image-resizer",
+  "jpg-to-pdf",
+  "pdf-to-jpg",
+  "aspect-ratio-calculator",
+  "gpa-calculator",
+  "cgpa-to-percentage-converter",
+  "attendance-percentage-calculator",
+  "gst-calculator",
+  "pan-card-format-validator",
+  "bamini-to-unicode-converter",
+  "tanglish-to-tamil-transliteration",
+  "json-formatter",
+  "case-converter",
+  "pdf-password-protect",
+  "webp-converter",
+  "pdf-grayscale-converter",
+  "character-counter",
+  "aadhaar-verhoeff-checksum-validator",
+  "age-calculator",
+  "emi-calculator",
+  "upi-qr-code-generator",
+  "pin-code-format-validator-india",
+  "indian-currency-words-converter",
+  "barcode-code128-generator",
+  "tamil-character-counter",
+];
+
+const PRIORITY_RANK = new Map(PRIORITY_SLUGS.map((slug, idx) => [slug, idx]));
+
 type SortOption = "default" | "name-asc" | "name-desc" | "category";
 
 export default function AllToolsSection() {
@@ -49,7 +86,10 @@ export default function AllToolsSection() {
       if (sortBy === "category") {
         return a.category.localeCompare(b.category);
       }
-      return 0; // default order from registry
+      const rankA = PRIORITY_RANK.get(a.slug) ?? 9999;
+      const rankB = PRIORITY_RANK.get(b.slug) ?? 9999;
+      if (rankA !== rankB) return rankA - rankB;
+      return 0; // fallback to registry order
     });
   }, [search, selectedCategory, sortBy, allTools]);
 

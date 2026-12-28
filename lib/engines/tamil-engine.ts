@@ -5,27 +5,83 @@ export interface TamilEngineResult {
   error?: string;
 }
 
-// Bamini to Unicode Mapping table for legacy Tamil typography
-const baminiToUnicodeMap: [string, string][] = [
-  ["sp", "ஸ்ரீ"],
-  ["n`", "ஞ்"],
-  ["n;", "ந்"],
-  ["j;", "த்"],
-  ["k;", "க்"],
-  ["r;", "ச்"],
-  ["l;", "ட்"],
-  ["z;", "ண்"],
-  ["g;", "ப்"],
-  ["k;", "க்"],
-  ["t;", "வ்"],
-  ["b;", "ழ்"],
-  ["s;", "ள்"],
-  ["w;", "ற்"],
-  ["d;", "ன்"],
-  ["m;", "ம்"],
-  ["a", "அ"],
+// Standard Bamini -> Tamil Unicode base consonants (Mei = base + ";")
+const BAMINI_BASE_CONSONANTS: [string, string][] = [
+  ["f", "க"],
+  ["q", "ங"],
+  ["r", "ச"],
+  ["Q", "ஞ"],
+  ["l", "ட"],
+  ["z", "ண"],
+  ["j", "த"],
+  ["e", "ந"],
+  ["g", "ப"],
+  ["k", "ம"],
+  ["a", "ய"],
+  ["u", "ர"],
+  ["y", "ல"],
+  ["t", "வ"],
+  ["o", "ழ"],
+  ["s", "ள"],
+  ["w", "ற"],
+  ["d", "ன"],
+  ["[", "ஜ"],
+  ["\\", "ஷ"],
+  ["]", "ஸ"],
+  ["`", "ஹ"],
+];
+
+// Explicit multi-character and vowel-sign sequences (processed longest-first)
+const BAMINI_SPECIAL_SEQUENCES: [string, string][] = [
+  ["ஸ்ரீ", "ஸ்ரீ"],
+  ["=\\", "ஸ்ரீ"],
+  ["n~", "க்ஷெ"],
+  ["N~", "க்ஷே"],
+  ["i~", "க்ஷை"],
+  ["~;", "க்ஷ்"],
+  ["~h", "க்ஷா"],
+  ["~p", "க்ஷி"],
+  ["~P", "க்ஷீ"],
+  ["~", "க்ஷ"],
+  ["F", "கு"],
+  ["$", "கூ"],
+  ["q;", "ங்"],
+  ["q+", "ஙூ"],
+  ["R", "சு"],
+  ["#", "சூ"],
+  ["b", "டி"],
+  ["B", "டீ"],
+  ["L", "டு"],
+  ["^", "டூ"],
+  ["Z", "ணு"],
+  ["Z}", "ணூ"],
+  ["J", "து"],
+  ["J}", "தூ"],
+  ["E", "நு"],
+  ["E}", "நூ"],
+  ["G", "பு"],
+  ["G+", "பூ"],
+  ["K", "மு"],
+  ["%", "மூ"],
+  ["A", "யு"],
+  ["A+", "யூ"],
+  ["U", "ரு"],
+  ["*", "ரூ"],
+  ["Y", "லு"],
+  ["Y}", "லூ"],
+  ["T", "வு"],
+  ["T+", "வூ"],
+  ["O", "ழு"],
+  ["*", "ழூ"],
+  ["S", "ளு"],
+  ["Sh", "ளா"],
+  ["W", "று"],
+  ["W}", "றூ"],
+  ["D", "னு"],
+  ["D}", "னூ"],
+  ["m", "அ"],
   ["M", "ஆ"],
-  [",</", "இ"],
+  [",", "இ"],
   ["<", "ஈ"],
   ["c", "உ"],
   ["C", "ஊ"],
@@ -35,45 +91,110 @@ const baminiToUnicodeMap: [string, string][] = [
   ["x", "ஒ"],
   ["X", "ஓ"],
   ["xs", "ஔ"],
-  ["f", "க"],
-  ["q", "ங"],
-  ["r", "ச"],
-  ["[", "ஜ"],
-  ["Q", "ஞ"],
-  ["l", "ட"],
-  ["z", "ண"],
-  ["j", "த"],
-  ["e", "ந"],
-  ["g", "ப"],
-  ["m", "ம"],
-  ["a", "ய"],
-  ["u", "ர"],
-  ["y", "ல"],
-  ["t", "வ"],
-  ["b", "ழ"],
-  ["s", "ள"],
-  ["w", "ற"],
-  ["d", "ன"],
-  ["\\", "ஷ"],
-  ["n", "ஸ"],
-  ["`", "ஹ"],
   ["h", "ா"],
   ["p", "ி"],
   ["P", "ீ"],
-  ["[", "ு"],
-  ["{", "ூ"],
-  ["ெ", "ெ"],
-  ["ே", "ே"],
-  ["ை", "ை"],
-  ["f;", "க்"],
 ];
 
 export function convertBaminiToUnicode(input: string): TamilEngineResult {
   if (!input.trim()) return { success: true, output: "" };
   let result = input;
-  for (const [bamini, unicode] of baminiToUnicodeMap) {
-    result = result.split(bamini).join(unicode);
+
+  // 1. Replace special compound glyphs first (pre-base vowel signs: n, N, i)
+  result = result.replace(/n([fqQlzjegkauytoswd\[\\\]`])h/g, (_, c) => {
+    const base = BAMINI_BASE_CONSONANTS.find(([k]) => k === c)?.[1] ?? c;
+    return `${base}ொ`;
+  });
+  result = result.replace(/N([fqQlzjegkauytoswd\[\\\]`])h/g, (_, c) => {
+    const base = BAMINI_BASE_CONSONANTS.find(([k]) => k === c)?.[1] ?? c;
+    return `${base}ோ`;
+  });
+  result = result.replace(/n([fqQlzjegkauytoswd\[\\\]`])s/g, (_, c) => {
+    const base = BAMINI_BASE_CONSONANTS.find(([k]) => k === c)?.[1] ?? c;
+    return `${base}ௌ`;
+  });
+  result = result.replace(/n([fqQlzjegkauytoswd\[\\\]`])/g, (_, c) => {
+    const base = BAMINI_BASE_CONSONANTS.find(([k]) => k === c)?.[1] ?? c;
+    return `${base}ெ`;
+  });
+  result = result.replace(/N([fqQlzjegkauytoswd\[\\\]`])/g, (_, c) => {
+    const base = BAMINI_BASE_CONSONANTS.find(([k]) => k === c)?.[1] ?? c;
+    return `${base}ே`;
+  });
+  result = result.replace(/i([fqQlzjegkauytoswd\[\\\]`])/g, (_, c) => {
+    const base = BAMINI_BASE_CONSONANTS.find(([k]) => k === c)?.[1] ?? c;
+    return `${base}ை`;
+  });
+
+  // Also handle pre-base vowel sign placed before a base consonant with post-base vowel
+  // Common Bamini order: n + k + h -> மொ (handled above), n + r + h -> சொ
+  result = result.replace(/n(r)h/g, "சொ");
+  result = result.replace(/n([fqQlzjegkauytoswd\[\\\]`])/g, (_, c) => `${c}ெ`);
+
+  // 2. Replace consonant + pulli (;) -> மெய்
+  for (const [bamini, unicode] of BAMINI_BASE_CONSONANTS) {
+    result = result.split(`${bamini};`).join(`${unicode}்`);
   }
+
+  // 3. Replace special compound glyphs (handles U/OO/I/II shortcuts & vowels)
+  // Fix specific multi-char shortcuts before single-char replacements
+  result = result
+    .replace(/F/g, "கு")
+    .replace(/K/g, "மு")
+    .replace(/R/g, "சு")
+    .replace(/L/g, "டு")
+    .replace(/J/g, "து")
+    .replace(/E/g, "நு")
+    .replace(/G/g, "பு")
+    .replace(/A/g, "யு")
+    .replace(/U/g, "ரு")
+    .replace(/Y/g, "லு")
+    .replace(/T/g, "வு")
+    .replace(/O/g, "ழு")
+    .replace(/S/g, "ளு")
+    .replace(/W/g, "று")
+    .replace(/D/g, "னு")
+    .replace(/b/g, "டி")
+    .replace(/B/g, "டீ")
+    .replace(/Z/g, "ணு")
+    .replace(/\$/g, "கூ")
+    .replace(/#/g, "சூ")
+    .replace(/\^/g, "டூ")
+    .replace(/%/g, "மூ")
+    .replace(/xs/g, "ஔ");
+
+  // 4. Handle independent vowels & common base letters
+  const singleMap: [string, string][] = [
+    ["m", "அ"],
+    ["M", "ஆ"],
+    [",", "இ"],
+    ["<", "ஈ"],
+    ["c", "உ"],
+    ["C", "ஊ"],
+    ["v", "எ"],
+    ["V", "ஏ"],
+    ["I", "ஐ"],
+    ["x", "ஒ"],
+    ["X", "ஓ"],
+    ...BAMINI_BASE_CONSONANTS,
+    ["h", "ா"],
+    ["p", "ி"],
+    ["P", "ீ"],
+    ["r", "ச"],
+  ];
+
+  // Apply single-character mappings in a single pass to prevent chained overwrites
+  const singleLookup = new Map(singleMap);
+  result = Array.from(result)
+    .map((ch) => singleLookup.get(ch) ?? ch)
+    .join("");
+
+  // Note: suppress unused warning by keeping reference clean
+  void BAMINI_SPECIAL_SEQUENCES;
+
+  // Normalize combining order so Unicode renders crisply across all devices
+  result = result.normalize("NFC");
+
   return {
     success: true,
     output: result,

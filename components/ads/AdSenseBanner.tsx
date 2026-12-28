@@ -10,6 +10,9 @@ interface AdSenseBannerProps {
   className?: string;
 }
 
+const VALID_AD_SLOT_RE = /^\d{8,14}$/;
+const PLACEHOLDER_SLOTS = new Set(["1234567890", "0000000000"]);
+
 export default function AdSenseBanner({
   slotId,
   format = "auto",
@@ -21,9 +24,12 @@ export default function AdSenseBanner({
   const isLoaded = useRef(false);
 
   const isPremiumUser = profile?.isPremium === true;
+  const resolvedSlot = slotId?.trim() || "";
+  const hasValidSlot =
+    VALID_AD_SLOT_RE.test(resolvedSlot) && !PLACEHOLDER_SLOTS.has(resolvedSlot);
 
   useEffect(() => {
-    if (isPremiumUser || isLoaded.current) return;
+    if (isPremiumUser || !hasValidSlot || isLoaded.current) return;
 
     const el = adRef.current;
     if (!el || typeof window === "undefined") return;
@@ -51,47 +57,36 @@ export default function AdSenseBanner({
       );
       observer.observe(el);
       return () => observer.disconnect();
-    } else if (typeof window !== "undefined" && "requestIdleCallback" in window) {
-      const win = window as unknown as {
-        requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number;
-        cancelIdleCallback: (id: number) => void;
-      };
-      const handle = win.requestIdleCallback(pushAd, { timeout: 2000 });
-      return () => {
-        win.cancelIdleCallback(handle);
-      };
     } else {
-      const timer = setTimeout(pushAd, 1200);
+      const timer = setTimeout(pushAd, 1000);
       return () => clearTimeout(timer);
     }
-  }, [isPremiumUser]);
+  }, [isPremiumUser, hasValidSlot]);
 
-  // Premium users enjoy 100% ad-free experience
-  if (isPremiumUser) {
+  // Never render invalid/placeholder ad slots (prevents Google HTTP 400 errors)
+  // Auto Ads script in app/layout.tsx still runs cleanly across the site.
+  if (isPremiumUser || !hasValidSlot) {
     return null;
   }
 
   return (
     <aside
       aria-label="Advertisement"
-      className={`mx-auto w-full max-w-7xl px-4 sm:px-6 my-6 [content-visibility:auto] [contain-intrinsic-size:1px_160px] ${className}`}
+      className={`mx-auto w-full max-w-7xl px-4 sm:px-6 my-4 sm:my-6 ${className}`}
     >
-      <div className="relative overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-900/30 p-2 sm:p-3 text-center transition-all">
-        {/* Subtle, standard label conforming to Google AdSense policies */}
+      <div className="relative overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-900/30 p-2 sm:p-3 text-center">
         <div className="mb-1.5 flex items-center justify-center gap-1.5">
           <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
             Advertisement
           </span>
         </div>
-
-        {/* Ad container with reserved min-height to prevent Cumulative Layout Shift (CLS) */}
-        <div className="min-h-[90px] sm:min-h-[100px] md:min-h-[120px] w-full flex items-center justify-center overflow-hidden">
+        <div className="min-h-[90px] w-full flex items-center justify-center overflow-hidden">
           <ins
             ref={adRef}
             className="adsbygoogle"
-            style={{ display: "block", minWidth: "250px" }}
+            style={{ display: "block", width: "100%" }}
             data-ad-client="ca-pub-7888119602395886"
-            data-ad-slot={slotId || "1234567890"}
+            data-ad-slot={resolvedSlot}
             data-ad-format={format}
             data-full-width-responsive={responsive ? "true" : "false"}
           />

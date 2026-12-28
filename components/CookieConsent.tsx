@@ -30,24 +30,19 @@ export default function CookieConsent() {
   return (
     <aside
       aria-label="Cookie consent banner"
-      className="fixed bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-auto sm:max-w-md z-50 rounded-2xl border border-white/10 bg-slate-900/95 p-3.5 sm:p-4 shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4 duration-300"
+      className="fixed bottom-3 left-3 sm:bottom-4 sm:left-4 max-w-[calc(100vw-1.5rem)] sm:max-w-sm z-40 rounded-2xl border border-white/10 bg-slate-900/95 px-3.5 py-2.5 shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4 duration-300"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="space-y-0.5">
-          <h2 className="text-xs sm:text-sm font-bold text-white">Cookie Notice</h2>
-          <p className="text-[11px] sm:text-xs text-slate-300 leading-relaxed">
-            Nova Tools uses cookies to improve your experience and analyze traffic. By using this site, you agree to cookie usage.
-          </p>
-        </div>
-        <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
-          <button
-            type="button"
-            onClick={accept}
-            className="rounded-xl bg-cyan-500 px-4 py-1.5 text-xs font-bold text-white transition hover:bg-cyan-400 cursor-pointer shadow-md shadow-cyan-500/20"
-          >
-            Accept
-          </button>
-        </div>
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-[11px] text-slate-300 leading-snug">
+          We use cookies for analytics and ads.
+        </p>
+        <button
+          type="button"
+          onClick={accept}
+          className="shrink-0 rounded-lg bg-cyan-500 px-3 py-1.5 text-[11px] font-bold text-slate-950 transition hover:bg-cyan-400 cursor-pointer"
+        >
+          OK
+        </button>
       </div>
     </aside>
   );
