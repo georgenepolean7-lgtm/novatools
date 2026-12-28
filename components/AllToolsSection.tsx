@@ -158,20 +158,17 @@ export default function AllToolsSection() {
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300 backdrop-blur-xl">
-            <Layers className="w-3.5 h-3.5 text-cyan-400" />
-            <span>Complete Tools Directory</span>
+          <div className="inline-flex items-center gap-2 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+            <Layers className="w-3.5 h-3.5 text-zinc-300" />
+            <span>Complete Directory</span>
           </div>
 
-          <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-            Explore All 251 Tools,
-            <span className="block bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-transparent">
-              Fast, Private &amp; 100% Free.
-            </span>
+          <h2 className="mt-4 text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-white">
+            All {allTools.length} browser tools
           </h2>
 
-          <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-slate-400">
-            Browse all 251 in-browser utilities across 16 active categories including PDF, Image, Developer, Calculators, GST, Tamil, and Data formats with zero server queues.
+          <p className="mx-auto mt-2.5 max-w-2xl text-sm sm:text-base text-zinc-400">
+            Ordered by real user demand. Search by task, file format, or exam requirement — every tool runs locally with zero server uploads.
           </p>
         </div>
 
@@ -295,21 +292,7 @@ export default function AllToolsSection() {
                 key={tool.slug}
                 title={tool.name}
                 description={tool.shortDescription}
-                icon={
-                  tool.category === "pdf"
-                    ? "📄"
-                    : tool.category === "image"
-                    ? "🖼️"
-                    : tool.category === "developer"
-                    ? "💻"
-                    : tool.category === "calculators"
-                    ? "🧮"
-                    : tool.category === "finance"
-                    ? "💰"
-                    : tool.category === "tamil"
-                    ? "🇮🇳"
-                    : "⚡"
-                }
+                category={tool.category}
                 href={`/${tool.slug}`}
               />
             ))}

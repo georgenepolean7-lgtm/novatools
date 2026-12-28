@@ -85,10 +85,10 @@ export default function HeroSearch() {
   };
 
   return (
-    <div ref={searchRef} className="relative w-full max-w-xl mx-auto lg:mx-0 mt-8 z-30">
-      <div className="relative group flex items-center">
-        <div className="absolute left-4.5 top-1/2 -translate-y-1/2 text-cyan-400 pointer-events-none transition-colors">
-          <Search className="w-5 h-5" />
+    <div ref={searchRef} className="relative w-full max-w-xl mt-6 z-30">
+      <div className="relative flex items-center">
+        <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none">
+          <Search className="w-4 h-4" />
         </div>
 
         <input
@@ -101,11 +101,11 @@ export default function HeroSearch() {
             else loadSearchModule();
           }}
           onKeyDown={handleKeyDown}
-          placeholder="Search 251+ tools (e.g. compress pdf, emi, gst, json, resize photo, tamil)..."
-          className="w-full pl-12 pr-24 py-3.5 sm:py-4 rounded-full bg-slate-900/80 border border-slate-700/60 text-white placeholder-slate-400 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-cyan-400/50 focus:border-cyan-400/80 backdrop-blur-2xl shadow-[0_10px_35px_rgba(0,0,0,0.6)] transition-all"
+          placeholder="Search 251 tools (compress pdf, 50kb photo, cgpa, gst, tamil)..."
+          className="w-full pl-10 pr-20 py-3 rounded-xl bg-zinc-900/90 border border-zinc-700/80 text-white placeholder-zinc-500 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500/60 transition-colors"
         />
 
-        <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+        <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
           {query && (
             <button
               type="button"
@@ -114,10 +114,10 @@ export default function HeroSearch() {
                 setResults([]);
                 setIsOpen(false);
               }}
-              className="p-1 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
               aria-label="Clear search"
             >
-              <X className="w-4 h-4" />
+              <X className="w-3.5 h-3.5" />
             </button>
           )}
 
@@ -134,7 +134,7 @@ export default function HeroSearch() {
               }
             }}
             aria-label="Submit search"
-            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-gradient-to-r from-blue-600 via-cyan-500 to-sky-400 text-white shadow-[0_0_15px_rgba(34,211,238,0.4)] transition-all hover:scale-105 hover:brightness-110 active:scale-95 cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-100 text-zinc-950 transition hover:bg-white cursor-pointer"
           >
             <ArrowRight className="h-4 w-4" />
           </button>
@@ -206,15 +206,15 @@ export default function HeroSearch() {
         </div>
       )}
 
-      {/* Popular Category Shortcuts */}
-      <div className="mt-3.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
-        <span className="text-[11px] font-medium text-slate-400 mr-0.5">Popular:</span>
-        {["PDF", "Image", "EMI", "GST", "JSON", "QR Code", "Tamil", "Password"].map((cat) => (
+      {/* Popular High-Search Shortcuts */}
+      <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-zinc-500">
+        <span className="text-[11px] font-medium text-zinc-500 mr-0.5">Trending:</span>
+        {["Compress Image", "DPI", "Compress PDF", "CGPA", "GST", "Signature", "Tamil", "JSON"].map((cat) => (
           <button
             key={cat}
             type="button"
             onClick={() => handleQuickCategory(cat)}
-            className="px-2.5 py-1 rounded-lg bg-slate-900/70 border border-slate-800/90 hover:border-cyan-500/50 hover:bg-slate-800/80 hover:text-cyan-300 text-[11px] font-medium text-slate-300 transition-all cursor-pointer backdrop-blur-md active:scale-95"
+            className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 hover:border-zinc-600 hover:text-zinc-100 text-[11px] font-medium text-zinc-400 transition-colors cursor-pointer"
           >
             {cat}
           </button>
